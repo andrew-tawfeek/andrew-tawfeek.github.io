@@ -71,7 +71,13 @@
       try { if (on) location.hash = 'agentic'; else if (location.hash === '#agentic') history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     }
     btn.addEventListener('click', function () { set(btn.getAttribute('aria-pressed') !== 'true'); });
-    if (location.hash === '#agentic') set(true);
+    // Hidden until the first agentic paper is listed in content/agentic.json (Andrew, 2026-12-04).
+    fetchJSON('content/agentic.json').then(function (items) {
+      if (items && items.length) {
+        btn.hidden = false;
+        if (location.hash === '#agentic') set(true);
+      }
+    }).catch(function () {});
   }
 
   function renderAbout(container) {

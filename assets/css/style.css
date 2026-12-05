@@ -1299,3 +1299,4 @@ body.tutorials-live .nav-mobile-drawer a[href$="tutorials.html"] {
   margin: 0.25rem 0;
 }
 .pub-list[hidden] { display: none !important; }
+.pub-mode-toggle[hidden] { display: none !important; }
