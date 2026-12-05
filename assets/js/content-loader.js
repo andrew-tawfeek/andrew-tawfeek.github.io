@@ -57,6 +57,23 @@
   // Renderers
   // =========================================================================
 
+  // Publications: small "Agentic" toggle that swaps in agent-workflow papers
+  function setupAgenticToggle(pubsEl, agenticEl) {
+    var btn = document.getElementById('pub-mode-toggle');
+    var label = document.getElementById('pubs-heading-text');
+    if (!btn) return;
+    function set(on) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-active', on);
+      if (pubsEl) pubsEl.hidden = on;
+      agenticEl.hidden = !on;
+      if (label) label.textContent = on ? 'Agentic Publications' : 'Publications';
+      try { if (on) location.hash = 'agentic'; else if (location.hash === '#agentic') history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-pressed') !== 'true'); });
+    if (location.hash === '#agentic') set(true);
+  }
+
   function renderAbout(container) {
     return fetchJSON('content/about.json').then(function (paragraphs) {
       container.innerHTML = paragraphs.map(function (p) {
@@ -77,8 +94,9 @@
     });
   }
 
-  function renderPublications(container) {
-    return fetchJSON('content/publications.json').then(function (pubs) {
+  function renderPublications(container, file, emptyHTML) {
+    return fetchJSON(file || 'content/publications.json').then(function (pubs) {
+      if (!pubs.length && emptyHTML) { container.innerHTML = emptyHTML; return; }
       container.innerHTML = pubs.map(function (pub) {
         // Auto-bold "Andrew R. Tawfeek" in authors
         var authors = pub.authors.replace(
@@ -100,7 +118,7 @@
             pub.status + '</span>';
         }
 
-        var linksHTML = pub.links.map(function (link) {
+        var linksHTML = (pub.links || []).map(function (link) {
           return '<a class="pub-link" href="' + link.url +
             '" target="_blank" rel="noopener noreferrer">' + link.label + '</a>';
         }).join('');
@@ -233,6 +251,13 @@
 
     var pubsEl = document.getElementById('pub-container');
     if (pubsEl) tasks.push(renderPublications(pubsEl));
+    var agenticEl = document.getElementById('pub-agentic-container');
+    if (agenticEl) {
+      tasks.push(renderPublications(agenticEl, 'content/agentic.json',
+        '<p class="pub-agentic-empty">Papers produced through AI-agent workflows will appear here, ' +
+        'kept separate from my traditional publications.</p>'));
+      setupAgenticToggle(pubsEl, agenticEl);
+    }
 
     var interestsEl = document.getElementById('interests-container');
     if (interestsEl) tasks.push(renderInterests(interestsEl));

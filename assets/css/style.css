@@ -1264,3 +1264,38 @@ body.tutorials-live .nav-mobile-drawer a[href$="tutorials.html"] {
   line-height: 1.5;
 }
 .pub-abstract-label { font-weight: 600; color: var(--text-secondary); }
+
+/* Publications: "Agentic" toggle */
+.section-title-with-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.pub-mode-toggle {
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.pub-mode-toggle:hover { color: var(--accent); border-color: var(--accent-border); }
+.pub-mode-toggle.is-active {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-subtle);
+}
+.pub-agentic-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+  margin: 0.25rem 0;
+}
+.pub-list[hidden] { display: none !important; }
