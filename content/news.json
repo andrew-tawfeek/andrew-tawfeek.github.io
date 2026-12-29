@@ -1,5 +1,10 @@
 [
   {
+    "date": "Jan 2027",
+    "datetime": "2027-01",
+    "text": "Attending <a href=\"https://d-torrance.github.io/m2-micro-workshops-26-27/workshops/02-georgia-tech/\" target=\"_blank\" rel=\"noopener noreferrer\">Refactoring the Macaulay2 Engine II</a> at Georgia Tech."
+  },
+  {
     "date": "Sept 2026",
     "datetime": "2026-09",
     "text": "Attending <a href=\"https://d-torrance.github.io/m2-micro-workshops-26-27/workshops/01-cornell/\" target=\"_blank\" rel=\"noopener noreferrer\">Refactoring the Macaulay2 Engine</a> at Cornell."
